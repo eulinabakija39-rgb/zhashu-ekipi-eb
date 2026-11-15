@@ -1,27 +1,37 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { MenuItem } from 'primeng/api';
 import { MenubarModule } from 'primeng/menubar';
+import { MenuItem } from 'primeng/api';
 
 @Component({
-  selector: 'app-navbar',
-  standalone: true,
-  imports: [MenubarModule, RouterLink],
-  templateUrl: './navbar.component.html',
-  styleUrl: './navbar.component.scss',
+selector: 'app-navbar',
+standalone: true,
+imports: [CommonModule, RouterLink, MenubarModule],
+templateUrl: './navbar.component.html',
+styleUrls: ['./navbar.component.scss']
 })
 export class NavbarComponent {
-  items: MenuItem[] = [
-    { label: 'Ballina', icon: 'pi pi-home', routerLink: '/home' },
-    {
-      label: 'Studentët',
-      icon: 'pi pi-users',
-      items: [
-        { label: 'Lista', icon: 'pi pi-list', routerLink: '/studentet' },
-        { label: 'Shto student', icon: 'pi pi-plus', routerLink: '/studentet/shto' },
-      ],
-    },
-    { label: 'Lëndët', icon: 'pi pi-book', routerLink: '/lendet' },
-    { label: 'Profesorët', icon: 'pi pi-id-card', routerLink: '/profesoret' },
-  ];
+items: MenuItem[] = [
+{
+label: 'Ballina',
+icon: 'pi pi-home',
+routerLink: '/home'
+},
+{
+label: 'Eventet',
+icon: 'pi pi-calendar',
+routerLink: '/events'
+},
+{
+label: 'Regjistrimet',
+icon: 'pi pi-list',
+routerLink: '/registrations'
+},
+{
+label: 'Përdoruesit',
+icon: 'pi pi-users',
+routerLink: '/users'
+}
+];
 }

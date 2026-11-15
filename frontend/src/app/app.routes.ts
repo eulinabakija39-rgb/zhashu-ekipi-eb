@@ -16,17 +16,17 @@ export const routes: Routes = [
   {
     path: 'studentet',
     loadChildren: () =>
-      import('./features/studentet/studentet.routes').then((m) => m.STUDENTET_ROUTES),
+      import('./features/user/user.routes').then((m) => m.STUDENTET_ROUTES),
   },
   {
     path: 'lendet',
     loadChildren: () =>
-      import('./features/lendet/lendet.routes').then((m) => m.LENDET_ROUTES),
+      import('./features/events/event.routes').then((m) => m.LENDET_ROUTES),
   },
   {
     path: 'profesoret',
     loadChildren: () =>
-      import('./features/profesoret/profesoret.routes').then((m) => m.PROFESORET_ROUTES),
+      import('./features/registrations/registration.routes').then((m) => m.PROFESORET_ROUTES),
   },
   {
     path: '**',

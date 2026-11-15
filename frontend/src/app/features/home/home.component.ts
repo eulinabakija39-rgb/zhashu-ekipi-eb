@@ -12,8 +12,8 @@ import { ButtonModule } from 'primeng/button';
 })
 export class HomeComponent {
   modulet = [
-    { titulli: 'Studentët', ikona: 'pi pi-users', link: '/studentet', pershkrimi: 'Menaxhimi i studentëve (funksional)' },
-    { titulli: 'Lëndët', ikona: 'pi pi-book', link: '/lendet', pershkrimi: 'Për t\'u implementuar' },
-    { titulli: 'Profesorët', ikona: 'pi pi-id-card', link: '/profesoret', pershkrimi: 'Për t\'u implementuar' },
+    { titulli: 'Eventet Universitare', ikona: 'pi pi-calendar', link: '/events', pershkrimi: 'Shfaq dhe menaxho të gjitha eventet akademike' },
+    { titulli: 'Regjistrimet', ikona: 'pi pi-plus', link: '/registrations', pershkrimi: 'Menaxho regjistrimet e studentëve në evente' },
+    { titulli: 'Përdoruesit', ikona: 'pi pi-id-users', link: '/users', pershkrimi: 'Lista e përdoruesve dhe studentëve' },
   ];
 }

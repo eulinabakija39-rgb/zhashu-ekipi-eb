@@ -1,0 +1,30 @@
+<div class="page-header">
+<h1>Shto Regjistrim të Ri</h1>
+<p>Forma për regjistrimin e pjesëmarrësve në eventet universitare</p>
+</div>
+
+<div class="card form-card">
+<form (ngSubmit)="onSubmit()">
+<div class="flex flex-column gap-3">
+
+<!-- Fusha e Emrit -->
+<div class="flex flex-column gap-2">
+<label for="name">Emri dhe Mbiemri</label>
+<input pInputText id="name" name="name" class="w-full" required />
+</div>
+
+<!-- Fusha e Email-it -->
+<div class="flex flex-column gap-2">
+<label for="email">Email</label>
+<input pInputText id="email" type="email" name="email" class="w-full" required />
+</div>
+
+<!-- Butonat e veprimit -->
+<div class="flex gap-2 justify-content-end mt-4">
+<p-button label="Anulo" severity="secondary" [outlined]="true" routerLink="/registrations"></p-button>
+<p-button type="submit" label="Ruaj Regjistrimin" icon="pi pi-check"></p-button>
+</div>
+
+</div>
+</form>
+</div>

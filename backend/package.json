@@ -1,7 +1,7 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "Backend shabllon (Node.js + Express) për projektet e studentëve",
+  "description": "Backend për aplikacionin e menaxhimit të eventeve universitare (Node.js + Express)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
