@@ -1,0 +1,29 @@
+<header class="topbar flex align-items-center gap-3 px-3 md:px-5">
+  <p-button
+    icon="pi pi-bars"
+    styleClass="p-button-text p-button-rounded p-button-secondary lg:hidden"
+    (onClick)="menuToggle.emit()"
+  ></p-button>
+
+  <p-breadcrumb [model]="breadcrumb" styleClass="hidden sm:block"></p-breadcrumb>
+
+  <div class="flex align-items-center gap-3 ml-auto">
+    <p-dropdown
+      [options]="roleOptions"
+      [ngModel]="session.role()"
+      (onChange)="onRoleChange($event.value)"
+      optionLabel="label"
+      optionValue="value"
+      styleClass="w-14rem"
+    ></p-dropdown>
+
+    <p-avatar
+      [label]="session.initials()"
+      shape="circle"
+      size="large"
+      styleClass="user-avatar"
+      [pTooltip]="session.currentUser().emri + ' ' + session.currentUser().mbiemri"
+      tooltipPosition="bottom"
+    ></p-avatar>
+  </div>
+</header>

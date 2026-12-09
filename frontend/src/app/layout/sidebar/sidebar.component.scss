@@ -1,0 +1,40 @@
+.brand-logo {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--app-ink);
+  letter-spacing: -0.02em;
+}
+
+.section-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.nav-link {
+  color: #4b5263;
+  border-radius: 12px;
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    background: var(--surface-100);
+  }
+
+  &.active {
+    background: var(--primary-50);
+    color: var(--primary-700);
+    font-weight: 700;
+  }
+}

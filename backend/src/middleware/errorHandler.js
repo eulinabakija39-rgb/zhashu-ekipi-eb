@@ -1,5 +1,6 @@
-// Middleware qendror për gabimet e papritura
+// Middleware qendror për gabimet (HttpError nga service-et ose gabime të papritura)
 module.exports = (err, req, res, next) => {
-  console.error(err);
-  res.status(err.status || 500).json({ message: err.message || 'Gabim në server' });
+  const status = err.status || 500;
+  if (status >= 500) console.error(err);
+  res.status(status).json({ message: status >= 500 ? 'Gabim në server' : err.message });
 };

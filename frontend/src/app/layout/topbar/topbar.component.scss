@@ -1,0 +1,31 @@
+.topbar {
+  height: 92px;
+  background: var(--surface-card);
+  border-bottom: 1px solid var(--app-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+:host ::ng-deep {
+  .p-breadcrumb {
+    border: none;
+    background: transparent;
+    padding: 0;
+
+    .p-menuitem-text {
+      color: var(--text-color-secondary);
+    }
+    li:last-child .p-menuitem-text {
+      color: var(--app-ink);
+      font-weight: 700;
+    }
+  }
+
+  .user-avatar {
+    background: var(--primary-50);
+    color: var(--primary-700);
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+}

@@ -5,31 +5,34 @@ import { Routes } from '@angular/router';
  * Çdo feature ngarkohet me LAZY LOADING:
  *  - loadComponent -> ngarkon një komponent të vetëm
  *  - loadChildren  -> ngarkon një skedar me routes të feature-it
+ * `data.title` përdoret nga breadcrumb-i në topbar.
  */
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   {
     path: 'home',
-    loadComponent: () =>
-      import('./features/home/home.component').then((m) => m.HomeComponent),
+    data: { title: 'Zbulo eventet' },
+    loadComponent: () => import('./features/home/home.component').then((m) => m.HomeComponent),
   },
   {
-    path: 'studentet',
-    loadChildren: () =>
-      import('./features/user/user.routes').then((m) => m.STUDENTET_ROUTES),
+    path: 'events',
+    data: { title: 'Menaxho eventet' },
+    loadChildren: () => import('./features/events/events.routes').then((m) => m.EVENTS_ROUTES),
   },
   {
-    path: 'lendet',
+    path: 'registrations',
+    data: { title: 'Regjistrimet' },
     loadChildren: () =>
-      import('./features/events/event.routes').then((m) => m.LENDET_ROUTES),
+      import('./features/registrations/registrations.routes').then((m) => m.REGISTRATIONS_ROUTES),
   },
   {
-    path: 'profesoret',
-    loadChildren: () =>
-      import('./features/registrations/registration.routes').then((m) => m.PROFESORET_ROUTES),
+    path: 'users',
+    data: { title: 'Pjesëmarrësit' },
+    loadChildren: () => import('./features/users/users.routes').then((m) => m.USERS_ROUTES),
   },
   {
     path: '**',
+    data: { title: 'Faqja nuk u gjet' },
     loadComponent: () =>
       import('./shared/not-found/not-found.component').then((m) => m.NotFoundComponent),
   },

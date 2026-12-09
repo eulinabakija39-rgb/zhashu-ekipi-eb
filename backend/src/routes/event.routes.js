@@ -4,8 +4,10 @@ const controller = require('../controllers/event.controller');
 const router = express.Router();
 
 router.get('/', controller.getAll);
+router.get('/kategorite', controller.getCategories); // para '/:id'
 router.get('/:id', controller.getById);
 router.post('/', controller.create);
+router.put('/:id', controller.update);
 router.delete('/:id', controller.remove);
 
 module.exports = router;

@@ -1,28 +1,145 @@
-/* Stilet globale */
+/* ===== Stilet globale =====
+ * Tema: PrimeNG lara-light-indigo + PrimeFlex për layout/utility.
+ * Këtu vendosen vetëm stilet e përbashkëta; çdo komponent ka scss-in e vet.
+ */
+:root {
+  --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --app-bg: #f7f8fc;
+  --app-border: #e8ebf3;
+  --app-radius: 16px;
+  --app-sidebar-width: 300px;
+  --app-ink: #15192b;
+}
+
 html,
 body {
   margin: 0;
   height: 100%;
   font-family: var(--font-family);
-  background: var(--surface-ground);
+  background: var(--app-bg);
   color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Header i përbashkët për faqet (përdoret nga të gjitha features) */
-.page-header {
-  padding: 2rem;
-  border-radius: 12px;
-  color: #fff;
-  margin-bottom: 1.5rem;
-  background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+* {
+  font-family: var(--font-family);
+}
+.pi {
+  font-family: 'primeicons' !important;
+}
 
-  h1 {
-    margin: 0 0 0.25rem;
-    font-size: 1.75rem;
+h1, h2, h3, h4 {
+  color: var(--app-ink);
+  letter-spacing: -0.02em;
+}
+
+/* Paneli bazë (kartë e bardhë me kufi të butë) */
+.panel {
+  background: var(--surface-card);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+}
+
+/* Koka e faqes: eyebrow + titull + nëntitull */
+.page-head {
+  .eyebrow {
+    color: var(--primary-color);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
   }
-
+  h1 {
+    font-size: 2.1rem;
+    font-weight: 800;
+    margin: 0.5rem 0;
+  }
   p {
     margin: 0;
-    opacity: 0.9;
+    color: var(--text-color-secondary);
   }
+}
+
+.section-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* Kartat e statistikave */
+.stat-card {
+  padding: 1.5rem;
+  height: 100%;
+  .stat-label {
+    color: var(--text-color-secondary);
+    font-size: 0.9rem;
+  }
+  .stat-icon {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 10px;
+    background: var(--primary-50);
+    color: var(--primary-color);
+  }
+  .stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--app-ink);
+    margin: 1.25rem 0 0.75rem;
+  }
+  .stat-hint {
+    color: var(--text-color-secondary);
+    font-size: 0.8rem;
+  }
+}
+
+/* Ikonë katrore me ngjyrë (p.sh. në tabela) */
+.icon-tile {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* ===== Rregullime të vogla të PrimeNG ===== */
+.p-button {
+  border-radius: 10px;
+  font-weight: 600;
+}
+.p-inputtext,
+.p-dropdown,
+.p-calendar .p-inputtext,
+.p-inputnumber .p-inputtext {
+  border-radius: 10px;
+}
+.p-tag {
+  border-radius: 999px;
+  font-weight: 700;
+}
+.p-progressbar {
+  height: 6px;
+  border-radius: 999px;
+  background: #eef0f7;
+}
+.p-datatable {
+  .p-datatable-thead > tr > th {
+    background: transparent;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-color-secondary);
+  }
+  .p-datatable-tbody > tr > td,
+  .p-datatable-thead > tr > th {
+    border-color: var(--app-border);
+  }
+  .p-paginator {
+    background: transparent;
+  }
+}
+.p-card {
+  border-radius: var(--app-radius);
+  border: 1px solid var(--app-border);
+  box-shadow: none;
 }
