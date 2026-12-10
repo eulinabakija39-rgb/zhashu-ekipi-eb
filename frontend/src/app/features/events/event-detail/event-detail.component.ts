@@ -30,12 +30,12 @@ export class EventDetailComponent {
     this.ngarko();
   }
 
-  ngarko(): void {
+   ngarko(): void {
     this.registrationService
       .getAll({ eventId: this.id })
-      .subscribe((lista) => this.regjistrimet.set(lista));
+      .subscribe((lista) => this.regjistrimet.set(lista.filter((r) => r.statusi !== 'anuluar')));
   }
-
+  
   imja(): Registration | undefined {
     return this.regjistrimet().find((r) => r.userId === this.session.currentUser().id);
   }
