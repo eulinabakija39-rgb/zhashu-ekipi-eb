@@ -1,4 +1,20 @@
-<section class="page-head">
-  <h1>Detajet e eventit</h1>
-  <p>TODO</p>
-</section>
+@if (event(); as e) {
+  <h1>{{ e.titulli }}</h1>
+  <p>{{ e.pershkrimi }}</p>
+  <p>{{ e.data }} · {{ e.ora }} · {{ e.vendndodhja }}</p>
+  <p>Të regjistruar: {{ regjistrimet().length }}/{{ e.kapaciteti }}</p>
+
+  @if (!session.isOrganizer()) {
+    @if (imja(); as r) {
+      <button type="button" (click)="anulo(r.id)">Anulo regjistrimin</button>
+    } @else if (regjistrimet().length >= e.kapaciteti) {
+      <p>Eventi është i mbushur.</p>
+    } @else {
+      <button type="button" (click)="regjistrohu()">Regjistrohu</button>
+    }
+  }
+
+  @if (gabimi()) {
+    <p>{{ gabimi() }}</p>
+  }
+}
