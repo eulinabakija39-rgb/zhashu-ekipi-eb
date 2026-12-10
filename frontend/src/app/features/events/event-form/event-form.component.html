@@ -1,4 +1,26 @@
-<section class="page-head">
-  <h1>Krijo event</h1>
-  <p>TODO</p>
-</section>
+<h2>Shto event</h2>
+
+<form [formGroup]="form" (ngSubmit)="ruaj()">
+  <label>Titulli <input formControlName="titulli" /></label>
+  <label>Përshkrimi <textarea formControlName="pershkrimi" rows="3"></textarea></label>
+  <label>Kategoria
+    <select formControlName="kategoria">
+      @for (k of kategorite; track k) {
+        <option [value]="k">{{ k }}</option>
+      }
+    </select>
+  </label>
+  <label>Data <input type="date" formControlName="data" /></label>
+  <label>Ora <input type="time" formControlName="ora" /></label>
+  <label>Vendndodhja <input formControlName="vendndodhja" /></label>
+  <label>Kapaciteti <input type="number" min="1" formControlName="kapaciteti" /></label>
+
+  @if (form.invalid && form.touched) {
+    <p>Plotëso të gjitha fushat.</p>
+  }
+  @if (gabimi) {
+    <p>{{ gabimi }}</p>
+  }
+
+  <button type="submit">Ruaj eventin</button>
+</form>
