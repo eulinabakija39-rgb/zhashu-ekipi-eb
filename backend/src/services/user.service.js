@@ -1,31 +1,29 @@
+// Service: logjika e të dhënave për User
+const db = require('../data/db');
 const User = require('../models/user.model');
+const HttpError = require('../utils/httpError');
 
-// Të dhëna testuese për përdoruesit (mock data)
-let users = [
-new User(1, 'Eulina Bakija', 'eb71255@universum-ks.org', 'student'),
-new User(2, 'Admin User', 'admin@universum-ks.org', 'admin')
-];
+exports.findAll = ({ roli } = {}) =>
+  roli ? db.users.filter((u) => u.roli === roli) : db.users;
 
-let nextId = 3;
+exports.findById = (id) => db.users.find((u) => u.id === id);
 
-exports.findAll = () => {
-return users;
-};
-
-exports.findById = (id) => {
-return users.find(u => u.id === id);
-};
-
-exports.create = (id, emri, mbiemri, email, roli) => {
-const newUser = new User(id || nextId++, emri, mbiemri, email, roli);
-users.push(newUser);
-return newUser;
+exports.create = ({ emri, mbiemri, email, roli, fakulteti }) => {
+  if (db.users.some((u) => u.email.toLowerCase() === email.toLowerCase())) {
+    throw new HttpError(409, 'Ekziston tashmë një përdorues me këtë email');
+  }
+  const user = new User(db.nextId.users++, emri, mbiemri, email, roli, fakulteti);
+  db.users.push(user);
+  return user;
 };
 
 exports.remove = (id) => {
-const index = users.findIndex(u => u.id === id);
-if (index !== -1) {
-return users.splice(index, 1)[0];
-}
-return null;
+  const index = db.users.findIndex((u) => u.id === id);
+  if (index === -1) return false;
+  db.users.splice(index, 1);
+  // Fshijmë edhe regjistrimet e përdoruesit
+  for (let i = db.registrations.length - 1; i >= 0; i--) {
+    if (db.registrations[i].userId === id) db.registrations.splice(i, 1);
+  }
+  return true;
 };

@@ -1,9 +1,22 @@
-<div class="app-shell flex flex-column min-h-screen">
-  <app-navbar></app-navbar>
+<div class="flex min-h-screen">
+  <!-- Sidebar fikse në ekrane të mëdha -->
+  <aside class="app-aside hidden lg:block">
+    <app-sidebar></app-sidebar>
+  </aside>
 
-  <main class="flex-grow-1 p-3 md:p-4">
-    <router-outlet></router-outlet>
-  </main>
+  <!-- Sidebar si "drawer" në ekrane të vogla (PrimeNG) -->
+  <p-sidebar [(visible)]="mobileMenu" styleClass="w-20rem p-0" [showCloseIcon]="false">
+    <app-sidebar (navigate)="mobileMenu = false"></app-sidebar>
+  </p-sidebar>
 
-  <app-footer></app-footer>
+  <div class="flex flex-column flex-1 min-w-0">
+    <app-topbar (menuToggle)="mobileMenu = true"></app-topbar>
+
+    <main class="flex-1 p-3 md:p-5">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
 </div>
+
+<p-toast position="top-right"></p-toast>
+<p-confirmDialog [style]="{ width: '28rem' }" rejectButtonStyleClass="p-button-text"></p-confirmDialog>

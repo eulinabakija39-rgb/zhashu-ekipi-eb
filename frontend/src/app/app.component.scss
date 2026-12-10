@@ -1,6 +1,15 @@
+.app-aside {
+  width: var(--app-sidebar-width);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--surface-card);
+  border-right: 1px solid var(--app-border);
+}
+
 main {
-  max-width: 1200px;
+  max-width: 1600px;
   width: 100%;
-  margin: 0 auto;
   box-sizing: border-box;
 }

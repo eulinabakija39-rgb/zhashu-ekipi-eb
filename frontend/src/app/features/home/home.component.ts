@@ -1,19 +1,25 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { CardModule } from 'primeng/card';
-import { ButtonModule } from 'primeng/button';
+import { Component, OnInit, inject, signal } from '@angular/core';
 
+import { Event } from '../../core/models/event.model';
+import { EventService } from '../../core/services/event.service';
+import { SessionService } from '../../core/services/session.service';
+import { EventCardComponent } from '../../shared/event-card/event-card.component';
+
+/** Faqja "Zbulo eventet" — shfaq eventet që vijnë nga backend-i (mock data) */
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, CardModule, ButtonModule],
+  imports: [EventCardComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
-export class HomeComponent {
-  modulet = [
-    { titulli: 'Eventet Universitare', ikona: 'pi pi-calendar', link: '/events', pershkrimi: 'Shfaq dhe menaxho të gjitha eventet akademike' },
-    { titulli: 'Regjistrimet', ikona: 'pi pi-plus', link: '/registrations', pershkrimi: 'Menaxho regjistrimet e studentëve në evente' },
-    { titulli: 'Përdoruesit', ikona: 'pi pi-id-users', link: '/users', pershkrimi: 'Lista e përdoruesve dhe studentëve' },
-  ];
+export class HomeComponent implements OnInit {
+  private eventService = inject(EventService);
+  session = inject(SessionService);
+
+  events = signal<Event[]>([]);
+
+  ngOnInit(): void {
+    this.eventService.getAll().subscribe((events) => this.events.set(events));
+  }
 }

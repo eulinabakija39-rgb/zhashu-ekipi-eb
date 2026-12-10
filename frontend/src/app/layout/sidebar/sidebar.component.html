@@ -1,0 +1,29 @@
+<nav class="flex flex-column h-full px-3 py-4">
+  <a routerLink="/home" class="brand flex align-items-center gap-3 px-2 mb-5 no-underline" (click)="navigate.emit()">
+    <span class="brand-logo flex align-items-center justify-content-center">
+      <i class="pi pi-sparkles"></i>
+    </span>
+    <span class="brand-name">UniEvents</span>
+  </a>
+
+  @for (section of sections; track section.title) {
+    <div class="section-title px-2 mb-2 mt-3">{{ section.title }}</div>
+    <ul class="list-none p-0 m-0 mb-3">
+      @for (item of section.items; track item.link) {
+        <li>
+          <a
+            [routerLink]="item.link"
+            routerLinkActive="active"
+            class="nav-link flex align-items-center gap-3 px-3 py-3 mb-1 no-underline"
+            (click)="navigate.emit()"
+          >
+            <i [class]="item.icon"></i>
+            <span>{{ item.label }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  }
+
+  <div class="mt-auto px-2 text-xs text-color-secondary">UniEvents &copy; 2026 · Universum</div>
+</nav>
