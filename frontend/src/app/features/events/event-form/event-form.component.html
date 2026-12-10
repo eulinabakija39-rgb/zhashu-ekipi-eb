@@ -1,4 +1,4 @@
-<h2>Shto event</h2>
+<h2>{{ id ? 'Ndrysho eventin' : 'Shto event' }}</h2>
 
 <form [formGroup]="form" (ngSubmit)="ruaj()">
   <label>Titulli <input formControlName="titulli" /></label>

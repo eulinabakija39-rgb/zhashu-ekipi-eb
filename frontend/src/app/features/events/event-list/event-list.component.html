@@ -1,4 +1,26 @@
 <section class="page-head">
   <h1>Menaxho eventet</h1>
-  <p>TODO</p>
+  <a routerLink="/events/shto">+ Shto event</a>
 </section>
+
+<table>
+  <tr>
+    <th>Titulli</th>
+    <th>Data</th>
+    <th>Vendndodhja</th>
+    <th>Kapaciteti</th>
+    <th></th>
+  </tr>
+  @for (e of eventet(); track e.id) {
+    <tr>
+      <td>{{ e.titulli }}</td>
+      <td>{{ e.data }} {{ e.ora }}</td>
+      <td>{{ e.vendndodhja }}</td>
+      <td>{{ e.kapaciteti }}</td>
+     <td>
+  <a [routerLink]="['/events', e.id, 'ndrysho']">Ndrysho</a>
+  <button type="button" (click)="fshij(e)">Fshij</button>
+</td>
+    </tr>
+  }
+</table>
