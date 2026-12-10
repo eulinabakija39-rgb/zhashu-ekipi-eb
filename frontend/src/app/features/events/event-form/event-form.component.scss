@@ -1,0 +1,4 @@
+form { display: flex; flex-direction: column; gap: 12px; max-width: 500px; }
+label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+input, textarea, select, button { padding: 10px; border: 1px solid #ddd; border-radius: 8px; font: inherit; }
+button { background: #4f46a5; color: white; cursor: pointer; }
