@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 
 import { RegistrationService } from '../../../core/services/registration.service';
 import { SessionService } from '../../../core/services/session.service';
+import { NotificationService, Njoftim } from '../../../core/services/notification.service';
 import { Registration } from '../../../core/models/registration.model';
 
 @Component({
@@ -15,11 +16,16 @@ import { Registration } from '../../../core/models/registration.model';
 export class RegistrationListComponent {
   private registrationService = inject(RegistrationService);
   private session = inject(SessionService);
+  private notificationService = inject(NotificationService);
 
   regjistrimet = signal<Registration[]>([]);
+  njoftimet = signal<Njoftim[]>([]);
 
   constructor() {
     this.ngarko();
+    this.notificationService
+      .getByUser(this.session.currentUser().id)
+      .subscribe((lista) => this.njoftimet.set(lista));
   }
 
   ngarko(): void {

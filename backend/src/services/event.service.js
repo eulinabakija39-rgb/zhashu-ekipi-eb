@@ -2,6 +2,7 @@
 // Çdo event kthehet i "pasuruar" me numrin e të regjistruarve dhe vendet e lira.
 const db = require('../data/db');
 const Event = require('../models/event.model');
+const njoftimet = require('./notification.service');
 
 const countRegistered = (eventId) =>
   db.registrations.filter((r) => r.eventId === eventId && r.statusi === 'konfirmuar').length;
@@ -40,9 +41,20 @@ exports.create = (data) => {
 exports.update = (id, data) => {
   const index = db.events.findIndex((e) => e.id === id);
   if (index === -1) return undefined;
-  db.events[index] = new Event({ ...db.events[index], ...data, id });
-  return withStats(db.events[index]);
+  const vjeter = db.events[index];
+  const iRi = new Event({ ...vjeter, ...data, id });
+  db.events[index] = iRi;
+
+  if (vjeter.data !== iRi.data || vjeter.ora !== iRi.ora) {
+    db.registrations
+      .filter((r) => r.eventId === id && r.statusi === 'konfirmuar')
+      .forEach((r) =>
+        njoftimet.shto(r.userId, `Orari i "${iRi.titulli}" u ndryshua: ${iRi.data} në ${iRi.ora}.`)
+      );
+  }
+  return withStats(iRi);
 };
+
 
 exports.remove = (id) => {
   const index = db.events.findIndex((e) => e.id === id);
