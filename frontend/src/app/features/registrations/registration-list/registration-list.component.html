@@ -1,4 +1,11 @@
-<section class="page-head">
-  <h1>Regjistrimet e mia</h1>
-  <p>TODO</p>
-</section>
+<h1>Regjistrimet e mia</h1>
+
+@for (r of regjistrimet(); track r.id) {
+  <div class="rresht">
+    <a [routerLink]="['/events', r.eventId]">{{ r.event?.titulli }}</a>
+    <span>{{ r.event?.data }} · {{ r.event?.ora }}</span>
+    <button type="button" (click)="anulo(r.id)">Anulo</button>
+  </div>
+} @empty {
+  <p>Nuk je regjistruar ende në asnjë event.</p>
+}
