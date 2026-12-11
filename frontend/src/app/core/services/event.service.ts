@@ -5,10 +5,6 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Event, EventCategory, EventFilter, EventPayload } from '../models/event.model';
 
-/**
- * Komunikimi me backend-in për entitetin Event.
- * Komponentet NUK thërrasin HttpClient direkt — gjithmonë përmes service-it.
- */
 @Injectable({ providedIn: 'root' })
 export class EventService {
   private http = inject(HttpClient);

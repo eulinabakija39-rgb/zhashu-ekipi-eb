@@ -2,11 +2,7 @@ import { Injectable, computed, signal } from '@angular/core';
 
 import { User, UserRole } from '../models/user.model';
 
-/**
- * Gjendja e sesionit (pa autentikim të vërtetë ende).
- * "Pamja" ndërron mes studentit dhe organizatorit — secila ka një përdorues demo.
- * Kur të shtohet login-i, mjafton të ndryshohet vetëm ky service.
- */
+
 @Injectable({ providedIn: 'root' })
 export class SessionService {
   private readonly demoUsers: Record<UserRole, User> = {
@@ -16,7 +12,6 @@ export class SessionService {
 
   private readonly storageKey = 'unievents.role';
 
-  /** Pamja ruhet në localStorage që të mos humbasë pas rifreskimit të faqes */
   readonly role = signal<UserRole>(
     localStorage.getItem(this.storageKey) === 'organizator' ? 'organizator' : 'student'
   );

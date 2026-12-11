@@ -1,4 +1,3 @@
-// Njoftimet ruhen në memorie, si të dhënat tjera
 const njoftimet = [];
 
 exports.shto = (userId, mesazhi) => {

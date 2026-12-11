@@ -1,9 +1,8 @@
-// Service: logjika e të dhënave për Registration.
-// Këtu zbatohen rregullat e biznesit: kapaciteti dhe regjistrimi i dyfishtë.
 const db = require('../data/db');
 const Registration = require('../models/registration.model');
 const eventService = require('./event.service');
 const HttpError = require('../utils/httpError');
+const njoftimet = require('./notification.service');
 
 // Kthen regjistrimin së bashku me eventin dhe përdoruesin përkatës
 const expand = (r) => {
@@ -38,17 +37,4 @@ exports.create = ({ userId, eventId }) => {
   const existing = db.registrations.find(
     (r) => r.userId === userId && r.eventId === eventId && r.statusi === 'konfirmuar'
   );
-  if (existing) throw new HttpError(409, 'Përdoruesi është regjistruar tashmë në këtë event');
-  if (event.vendeTeLira <= 0) throw new HttpError(409, 'Eventi ka arritur kapacitetin maksimal');
-
-  const registration = new Registration(db.nextId.registrations++, userId, eventId);
-  db.registrations.push(registration);
-  return expand(registration);
-};
-
-exports.remove = (id) => {
-  const index = db.registrations.findIndex((r) => r.id === id);
-  if (index === -1) return false;
-  db.registrations.splice(index, 1);
-  return true;
-};
+}
