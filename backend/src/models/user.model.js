@@ -1,5 +1,3 @@
-// Modeli i entitetit User
-// roli: 'student' | 'organizator'
 class User {
   constructor(id, emri, mbiemri, email, roli = 'student', fakulteti = '') {
     this.id = id;

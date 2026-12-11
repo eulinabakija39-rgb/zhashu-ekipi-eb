@@ -5,19 +5,15 @@ export interface Event {
   titulli: string;
   pershkrimi: string;
   kategoria: EventCategory;
-  /** Formati 'YYYY-MM-DD' */
   data: string;
-  /** Formati 'HH:mm' */
   ora: string;
   vendndodhja: string;
   kapaciteti: number;
   organizatorId: number;
-  /** Llogariten nga backend-i */
   regjistruar: number;
   vendeTeLira: number;
 }
 
-/** Të dhënat që dërgohen për krijim / përditësim */
 export type EventPayload = Omit<Event, 'id' | 'regjistruar' | 'vendeTeLira'>;
 
 export interface EventFilter {

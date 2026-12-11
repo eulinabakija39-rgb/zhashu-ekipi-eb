@@ -1,7 +1,4 @@
-// Modeli i entitetit Event
-// kategoria: 'Konferencë' | 'Workshop' | 'Studentore' | 'Sportive' | 'Kulturore'
-class Event {
-  constructor({ id, titulli, pershkrimi, kategoria, data, ora, vendndodhja, kapaciteti, organizatorId }) {
+constructor({ id, titulli, pershkrimi, kategoria, data, ora, vendndodhja, kapaciteti, organizatorId }) {
     this.id = id;
     this.titulli = titulli;
     this.pershkrimi = pershkrimi;

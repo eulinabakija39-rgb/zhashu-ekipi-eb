@@ -1,5 +1,9 @@
 <h1>Regjistrimet e mia</h1>
 
+@for (n of njoftimet(); track n.id) {
+  <p>🔔 {{ n.mesazhi }}</p>
+}
+
 @for (r of regjistrimet(); track r.id) {
   <div class="rresht">
     <a [routerLink]="['/events', r.eventId]">{{ r.event?.titulli }}</a>

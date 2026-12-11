@@ -1,4 +1,3 @@
-// Service: logjika e të dhënave për User
 const db = require('../data/db');
 const User = require('../models/user.model');
 const HttpError = require('../utils/httpError');

@@ -1,6 +1,3 @@
-// "Databaza" në memorie me të dhëna fillestare (seed).
-// Më vonë mund të zëvendësohet me një databazë të vërtetë pa ndryshuar controller-at.
-const User = require('../models/user.model');
 const Event = require('../models/event.model');
 const Registration = require('../models/registration.model');
 

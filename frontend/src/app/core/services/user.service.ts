@@ -5,10 +5,6 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { User, UserPayload, UserRole } from '../models/user.model';
 
-/**
- * Komunikimi me backend-in për entitetin User.
- * Komponentet NUK thërrasin HttpClient direkt — gjithmonë përmes service-it.
- */
 @Injectable({ providedIn: 'root' })
 export class UserService {
   private http = inject(HttpClient);

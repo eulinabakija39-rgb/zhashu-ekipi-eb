@@ -9,5 +9,4 @@ export interface User {
   fakulteti: string;
 }
 
-/** Të dhënat që dërgohen për krijimin e një përdoruesi */
 export type UserPayload = Omit<User, 'id'>;
