@@ -1,0 +1,27 @@
+CREATE TABLE users (
+id SERIAL PRIMARY KEY,
+full_name VARCHAR(100) NOT NULL,
+email VARCHAR(150) UNIQUE NOT NULL,
+password_hash TEXT,
+role VARCHAR(30) DEFAULT 'user',
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE events (
+id SERIAL PRIMARY KEY,
+title VARCHAR(150) NOT NULL,
+description  TEXT,
+location VARCHAR(150),
+event_date TIMESTAMP NOT NULL,
+capacity INT,
+created_by INT REFERENCES users(id) ON DELETE SET NULL,
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE registrations (
+id SERIAL PRIMARY KEY,
+user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+event_id INT NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+status VARCHAR(30) DEFAULT 'confirmed',
+registered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+UNIQUE (user_id, event_id)
+);
+
