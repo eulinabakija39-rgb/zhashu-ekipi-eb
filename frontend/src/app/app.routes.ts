@@ -1,14 +1,12 @@
 import { Routes } from '@angular/router';
 
-/**
- * Routes kryesore.
- * Çdo feature ngarkohet me LAZY LOADING:
- *  - loadComponent -> ngarkon një komponent të vetëm
- *  - loadChildren  -> ngarkon një skedar me routes të feature-it
- * `data.title` përdoret nga breadcrumb-i në topbar.
- */
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
+  {
+    path: 'login',
+    data: { title: 'Kyçu' },
+    loadComponent: () => import('./features/auth/login.component').then((m) => m.LoginComponent),
+  },
   {
     path: 'home',
     data: { title: 'Zbulo eventet' },
