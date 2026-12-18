@@ -12,6 +12,7 @@ import { TooltipModule } from 'primeng/tooltip';
 
 import { SessionService } from '../../core/services/session.service';
 import { UserRole } from '../../core/models/user.model';
+import { AuthService } from '../../core/auth.service';
 
 @Component({
   selector: 'app-topbar',
@@ -26,6 +27,7 @@ export class TopbarComponent {
   session = inject(SessionService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
+  private auth = inject(AuthService);
 
   roleOptions: { label: string; value: UserRole }[] = [
     { label: 'Pamja: Studenti', value: 'student' },
@@ -35,7 +37,6 @@ export class TopbarComponent {
   breadcrumb: MenuItem[] = [];
 
   constructor() {
-    // Titulli i breadcrumb merret nga `data.title` e route-it aktiv
     this.router.events
       .pipe(
         filter((e) => e instanceof NavigationEnd),
@@ -57,7 +58,11 @@ export class TopbarComponent {
 
   onRoleChange(role: UserRole): void {
     this.session.setRole(role);
-    // Organizatori fillon te menaxhimi i eventeve, studenti te zbulimi
     this.router.navigate([role === 'organizator' ? '/events' : '/home']);
+  }
+
+  logout(): void {
+    this.auth.logout();
+    this.router.navigate(['/login']);
   }
 }

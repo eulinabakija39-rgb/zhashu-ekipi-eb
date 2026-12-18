@@ -25,5 +25,12 @@
       [pTooltip]="session.currentUser().emri + ' ' + session.currentUser().mbiemri"
       tooltipPosition="bottom"
     ></p-avatar>
+
+    <p-button
+      label="Dil"
+      icon="pi pi-sign-out"
+      styleClass="p-button-text p-button-secondary"
+      (onClick)="logout()"
+    ></p-button>
   </div>
 </header>

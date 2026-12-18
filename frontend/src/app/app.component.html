@@ -1,22 +1,24 @@
-<div class="flex min-h-screen">
-  <!-- Sidebar fikse në ekrane të mëdha -->
-  <aside class="app-aside hidden lg:block">
-    <app-sidebar></app-sidebar>
-  </aside>
+@if (isLoginPage()) {
+  <router-outlet></router-outlet>
+} @else {
+  <div class="flex min-h-screen">
+    <aside class="app-aside hidden lg:block">
+      <app-sidebar></app-sidebar>
+    </aside>
 
-  <!-- Sidebar si "drawer" në ekrane të vogla (PrimeNG) -->
-  <p-sidebar [(visible)]="mobileMenu" styleClass="w-20rem p-0" [showCloseIcon]="false">
-    <app-sidebar (navigate)="mobileMenu = false"></app-sidebar>
-  </p-sidebar>
+    <p-sidebar [(visible)]="mobileMenu" styleClass="w-20rem p-0" [showCloseIcon]="false">
+      <app-sidebar (navigate)="mobileMenu = false"></app-sidebar>
+    </p-sidebar>
 
-  <div class="flex flex-column flex-1 min-w-0">
-    <app-topbar (menuToggle)="mobileMenu = true"></app-topbar>
+    <div class="flex flex-column flex-1 min-w-0">
+      <app-topbar (menuToggle)="mobileMenu = true"></app-topbar>
 
-    <main class="flex-1 p-3 md:p-5">
-      <router-outlet></router-outlet>
-    </main>
+      <main class="flex-1 p-3 md:p-5">
+        <router-outlet></router-outlet>
+      </main>
+    </div>
   </div>
-</div>
+}
 
 <p-toast position="top-right"></p-toast>
 <p-confirmDialog [style]="{ width: '28rem' }" rejectButtonStyleClass="p-button-text"></p-confirmDialog>
