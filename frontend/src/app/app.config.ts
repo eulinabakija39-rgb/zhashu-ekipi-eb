@@ -6,13 +6,14 @@ import { ConfirmationService, MessageService } from 'primeng/api';
 
 import { routes } from './app.routes';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
+import { authInterceptor } from './core/interceptors/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
-    provideHttpClient(withInterceptors([errorInterceptor])),
-    provideAnimations(), // PrimeNG ka nevojë për animacionet
-    MessageService, // p-toast global
-    ConfirmationService, // p-confirmDialog global
+    provideHttpClient(withInterceptors([authInterceptor, errorInterceptor])),
+    provideAnimations(),
+    MessageService,
+    ConfirmationService,
   ],
 };

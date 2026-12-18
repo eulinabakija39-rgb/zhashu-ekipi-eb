@@ -1,3 +1,4 @@
+const User = require('../models/user.model');
 const Event = require('../models/event.model');
 const Registration = require('../models/registration.model');
 
