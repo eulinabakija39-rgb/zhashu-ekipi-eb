@@ -31,7 +31,7 @@ import { AuthService } from '../../core/auth.service';
   `,
   styles: [
     `
-      .login-wrap { display: flex; justify-content: center; padding: 3rem 1rem; }
+     .login-wrap { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 1rem; background: #f5f6fa; }
       .login-card { width: 100%; max-width: 380px; background: #fff; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: .5rem; }
       h1 { margin: 0; }
       .sub { margin: 0 0 1rem; color: #6b7280; }
