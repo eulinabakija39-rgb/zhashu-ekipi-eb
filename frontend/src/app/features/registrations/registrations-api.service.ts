@@ -51,4 +51,8 @@ export class RegistrationsApiService {
   cancel(registrationId: number) {
     return this.http.delete<void>(`${this.base}/registrations/${registrationId}`);
   }
+
+  register(eventId: number) {
+    return this.http.post<Registration>(`${this.base}/registrations`, { eventId });
+  }
 }

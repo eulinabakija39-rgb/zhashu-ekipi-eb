@@ -4,7 +4,6 @@ const eventService = require('./event.service');
 const HttpError = require('../utils/httpError');
 const njoftimet = require('./notification.service');
 
-// Kthen regjistrimin së bashku me eventin dhe përdoruesin përkatës
 const expand = (r) => {
   const user = db.users.find((u) => u.id === r.userId);
   return {
@@ -37,4 +36,22 @@ exports.create = ({ userId, eventId }) => {
   const existing = db.registrations.find(
     (r) => r.userId === userId && r.eventId === eventId && r.statusi === 'konfirmuar'
   );
-}
+  if (existing) throw new HttpError(409, 'Je regjistruar tashmë në këtë event');
+
+  const taken = db.registrations.filter(
+    (r) => r.eventId === eventId && r.statusi === 'konfirmuar'
+  ).length;
+  if (taken >= event.kapaciteti) throw new HttpError(409, 'Eventi është i mbushur');
+
+  const id = db.registrations.reduce((max, r) => Math.max(max, r.id), 0) + 1;
+  const registration = new Registration(id, userId, eventId);
+  db.registrations.push(registration);
+  return expand(registration);
+};
+
+exports.remove = (id) => {
+  const index = db.registrations.findIndex((r) => r.id === id);
+  if (index === -1) return false;
+  db.registrations.splice(index, 1);
+  return true;
+};
