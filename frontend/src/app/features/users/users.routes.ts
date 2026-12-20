@@ -3,6 +3,11 @@ import { Routes } from '@angular/router';
 export const USERS_ROUTES: Routes = [
   {
     path: '',
+    loadComponent: () =>
+      import('./participants.component').then((m) => m.ParticipantsComponent),
+  },
+  {
+    path: 'lista',
     loadComponent: () => import('./user-list/user-list.component').then((m) => m.UserListComponent),
   },
   {

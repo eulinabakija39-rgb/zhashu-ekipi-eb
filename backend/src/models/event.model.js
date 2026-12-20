@@ -1,3 +1,4 @@
+class Event {
 constructor({ id, titulli, pershkrimi, kategoria, data, ora, vendndodhja, kapaciteti, organizatorId }) {
     this.id = id;
     this.titulli = titulli;

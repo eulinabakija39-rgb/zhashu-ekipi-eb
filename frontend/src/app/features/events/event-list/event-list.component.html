@@ -1,26 +1,39 @@
 <section class="page-head">
-  <h1>Menaxho eventet</h1>
-  <a routerLink="/events/shto">+ Shto event</a>
+  <div>
+    <h1>Menaxho eventet</h1>
+    <p class="lead">Krijo, ndrysho ose fshi eventet e universitetit.</p>
+  </div>
+  <a class="btn" routerLink="/events/shto">+ Shto event</a>
 </section>
 
-<table>
-  <tr>
-    <th>Titulli</th>
-    <th>Data</th>
-    <th>Vendndodhja</th>
-    <th>Kapaciteti</th>
-    <th></th>
-  </tr>
-  @for (e of eventet(); track e.id) {
-    <tr>
-      <td>{{ e.titulli }}</td>
-      <td>{{ e.data }} {{ e.ora }}</td>
-      <td>{{ e.vendndodhja }}</td>
-      <td>{{ e.kapaciteti }}</td>
-     <td>
-  <a [routerLink]="['/events', e.id, 'ndrysho']">Ndrysho</a>
-  <button type="button" (click)="fshij(e)">Fshij</button>
-</td>
-    </tr>
-  }
-</table>
+<div class="tw">
+  <table>
+    <thead>
+      <tr>
+        <th>Titulli</th>
+        <th>Data</th>
+        <th>Vendndodhja</th>
+        <th>Kapaciteti</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (e of eventet(); track e.id) {
+        <tr>
+          <td class="title">{{ e.titulli }}</td>
+          <td>{{ e.data }} · {{ e.ora }}</td>
+          <td>{{ e.vendndodhja }}</td>
+          <td>{{ e.kapaciteti }}</td>
+          <td class="actions">
+            <a class="btn alt" [routerLink]="['/events', e.id, 'ndrysho']">Ndrysho</a>
+            <button type="button" class="btn danger" (click)="fshij(e)">Fshij</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="empty">Nuk ka evente ende. Kliko "+ Shto event" për të krijuar të parin.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
