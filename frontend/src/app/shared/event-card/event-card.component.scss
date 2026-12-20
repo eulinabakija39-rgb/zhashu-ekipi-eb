@@ -60,3 +60,37 @@
   font-size: 0.82rem;
   color: var(--text-color-secondary);
 }
+
+.action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ok {
+  color: #12805c;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.btn {
+  background: var(--primary-600, #4f46c8);
+  color: #fff;
+  border: 1px solid var(--primary-600, #4f46c8);
+  border-radius: 10px;
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn.alt {
+  background: #fff;
+  color: var(--app-ink);
+  border-color: #e6e8f0;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

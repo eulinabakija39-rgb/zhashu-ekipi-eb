@@ -14,5 +14,20 @@
       <span><i class="pi pi-map-marker"></i> {{ event.vendndodhja }}</span>
       <span><i class="pi pi-user"></i> {{ event.regjistruar }}/{{ event.kapaciteti }}</span>
     </div>
+
+    @if (showAction) {
+      <div class="action mt-3">
+        @if (registered) {
+          <span class="ok">Je i regjistruar</span>
+          <button type="button" class="btn alt" [disabled]="busy" (click)="unregister.emit(event)">
+            Anulo
+          </button>
+        } @else {
+          <button type="button" class="btn" [disabled]="busy || full" (click)="register.emit(event)">
+            {{ full ? 'I mbushur' : 'Regjistrohu' }}
+          </button>
+        }
+      </div>
+    }
   </div>
 </article>

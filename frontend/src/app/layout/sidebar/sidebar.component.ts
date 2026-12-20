@@ -1,5 +1,6 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../core/auth.service';
 
 interface NavItem {
   label: string;
@@ -10,6 +11,7 @@ interface NavItem {
 
 interface NavSection {
   title: string;
+  onlyOrganizator?: boolean;
   items: NavItem[];
 }
 
@@ -21,10 +23,11 @@ interface NavSection {
   styleUrl: './sidebar.component.scss',
 })
 export class SidebarComponent {
-  /** Njofton prindin (p.sh. për të mbyllur drawer-in në mobile) */
   @Output() navigate = new EventEmitter<void>();
 
-  sections: NavSection[] = [
+  private auth = inject(AuthService);
+
+  private allSections: NavSection[] = [
     {
       title: 'Menyja kryesore',
       items: [
@@ -34,10 +37,16 @@ export class SidebarComponent {
     },
     {
       title: 'Organizatori',
+      onlyOrganizator: true,
       items: [
         { label: 'Menaxho eventet', icon: 'pi pi-th-large', link: '/events' },
         { label: 'Pjesëmarrësit', icon: 'pi pi-users', link: '/users' },
       ],
     },
   ];
+
+  get sections(): NavSection[] {
+    const organizator = this.auth.currentUser()?.roli?.toLowerCase() === 'organizator';
+    return this.allSections.filter((s) => organizator || !s.onlyOrganizator);
+  }
 }

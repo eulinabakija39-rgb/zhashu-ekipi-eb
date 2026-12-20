@@ -9,7 +9,14 @@
 <div class="grid">
   @for (event of events(); track event.id) {
     <div class="col-12 md:col-6 xl:col-4">
-      <app-event-card [event]="event"></app-event-card>
+      <app-event-card
+        [event]="event"
+        [showAction]="canRegister()"
+        [registered]="isRegistered(event)"
+        [busy]="busyId() === event.id"
+        (register)="register($event)"
+        (unregister)="unregister($event)"
+      ></app-event-card>
     </div>
   }
 </div>

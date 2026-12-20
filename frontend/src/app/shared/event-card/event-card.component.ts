@@ -1,11 +1,10 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { DatePipe, UpperCasePipe } from '@angular/common';
 import { TagModule } from 'primeng/tag';
 
 import { Event } from '../../core/models/event.model';
 import { categoryMeta } from '../../core/utils/category.util';
 
-/** Kartë e ripërdorshme për një event (vetëm shfaq të dhënat) */
 @Component({
   selector: 'app-event-card',
   standalone: true,
@@ -15,8 +14,17 @@ import { categoryMeta } from '../../core/utils/category.util';
 })
 export class EventCardComponent {
   @Input({ required: true }) event!: Event;
+  @Input() showAction = false;
+  @Input() registered = false;
+  @Input() busy = false;
+  @Output() register = new EventEmitter<Event>();
+  @Output() unregister = new EventEmitter<Event>();
 
   get meta() {
     return categoryMeta(this.event.kategoria);
+  }
+
+  get full(): boolean {
+    return (this.event.regjistruar ?? 0) >= this.event.kapaciteti;
   }
 }
