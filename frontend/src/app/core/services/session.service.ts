@@ -1,29 +1,30 @@
-import { Injectable, computed, signal } from '@angular/core';
-
-import { User, UserRole } from '../models/user.model';
-
+import { Injectable, computed, inject } from '@angular/core';
+import { AuthService } from '../auth.service';
 
 @Injectable({ providedIn: 'root' })
 export class SessionService {
-  private readonly demoUsers: Record<UserRole, User> = {
-    student: { id: 1, emri: 'Arta', mbiemri: 'Krasniqi', email: 'arta.krasniqi@universum-ks.org', roli: 'student', fakulteti: 'Shkenca Kompjuterike' },
-    organizator: { id: 2, emri: 'Eulina', mbiemri: 'Bakija', email: 'eulina.bakija@universum-ks.org', roli: 'organizator', fakulteti: 'Shkenca Kompjuterike' },
-  };
+  private auth = inject(AuthService);
 
-  private readonly storageKey = 'unievents.role';
-
-  readonly role = signal<UserRole>(
-    localStorage.getItem(this.storageKey) === 'organizator' ? 'organizator' : 'student'
+  readonly role = computed<'organizator' | 'student'>(() =>
+    this.auth.currentUser()?.roli?.toLowerCase() === 'organizator' ? 'organizator' : 'student',
   );
-  readonly currentUser = computed(() => this.demoUsers[this.role()]);
-  readonly isOrganizer = computed(() => this.role() === 'organizator');
-  readonly initials = computed(() => {
-    const u = this.currentUser();
-    return `${u.emri[0]}${u.mbiemri[0]}`.toUpperCase();
+
+  readonly currentUser = computed(() => {
+    const u = this.auth.currentUser();
+    return {
+      ...u,
+      id: u?.id ?? 0,
+      emri: u?.emri ?? '',
+      mbiemri: u?.mbiemri ?? '',
+      email: u?.email ?? '',
+      roli: this.role(),
+    };
   });
 
-  setRole(role: UserRole): void {
-    this.role.set(role);
-    localStorage.setItem(this.storageKey, role);
-  }
+  readonly isOrganizer = computed(() => this.role() === 'organizator');
+
+  readonly initials = computed(() => {
+    const u = this.currentUser();
+    return `${u.emri.charAt(0)}${u.mbiemri.charAt(0)}`.toUpperCase();
+  });
 }

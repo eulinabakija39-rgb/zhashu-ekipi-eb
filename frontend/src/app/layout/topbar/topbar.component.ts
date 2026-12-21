@@ -1,23 +1,20 @@
 import { Component, EventEmitter, Output, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import { MenuItem } from 'primeng/api';
 import { BreadcrumbModule } from 'primeng/breadcrumb';
-import { DropdownModule } from 'primeng/dropdown';
 import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
 
 import { SessionService } from '../../core/services/session.service';
-import { UserRole } from '../../core/models/user.model';
 import { AuthService } from '../../core/auth.service';
 
 @Component({
   selector: 'app-topbar',
   standalone: true,
-  imports: [FormsModule, BreadcrumbModule, DropdownModule, AvatarModule, ButtonModule, TooltipModule],
+  imports: [BreadcrumbModule, AvatarModule, ButtonModule, TooltipModule],
   templateUrl: './topbar.component.html',
   styleUrl: './topbar.component.scss',
 })
@@ -29,11 +26,6 @@ export class TopbarComponent {
   private route = inject(ActivatedRoute);
   private auth = inject(AuthService);
 
-  roleOptions: { label: string; value: UserRole }[] = [
-    { label: 'Pamja: Studenti', value: 'student' },
-    { label: 'Pamja: Organizatori', value: 'organizator' },
-  ];
-
   breadcrumb: MenuItem[] = [];
 
   constructor() {
@@ -43,6 +35,8 @@ export class TopbarComponent {
         takeUntilDestroyed()
       )
       .subscribe(() => this.buildBreadcrumb());
+
+    this.buildBreadcrumb();
   }
 
   private buildBreadcrumb(): void {
@@ -54,11 +48,6 @@ export class TopbarComponent {
       r = r.firstChild!;
     }
     this.breadcrumb = items;
-  }
-
-  onRoleChange(role: UserRole): void {
-    this.session.setRole(role);
-    this.router.navigate([role === 'organizator' ? '/events' : '/home']);
   }
 
   logout(): void {
