@@ -8,15 +8,6 @@
   <p-breadcrumb [model]="breadcrumb" styleClass="hidden sm:block"></p-breadcrumb>
 
   <div class="flex align-items-center gap-3 ml-auto">
-    <p-dropdown
-      [options]="roleOptions"
-      [ngModel]="session.role()"
-      (onChange)="onRoleChange($event.value)"
-      optionLabel="label"
-      optionValue="value"
-      styleClass="w-14rem"
-    ></p-dropdown>
-
     <p-avatar
       [label]="session.initials()"
       shape="circle"
