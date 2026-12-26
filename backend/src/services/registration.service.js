@@ -2,14 +2,18 @@ const db = require('../data/db');
 const Registration = require('../models/registration.model');
 const eventService = require('./event.service');
 const HttpError = require('../utils/httpError');
-const njoftimet = require('./notification.service');
 
 const expand = (r) => {
   const user = db.users.find((u) => u.id === r.userId);
+  let safeUser;
+  if (user) {
+    const { password, passwordHash, fjalekalimi, ...rest } = user;
+    safeUser = rest;
+  }
   return {
     ...r,
     event: eventService.findById(r.eventId),
-    user: user ? { ...user } : undefined,
+    user: safeUser,
   };
 };
 
