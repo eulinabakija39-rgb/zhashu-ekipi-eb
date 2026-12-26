@@ -39,7 +39,13 @@ export class HomeComponent implements OnInit {
   }
 
   load(): void {
-    this.eventService.getAll().subscribe((events) => this.events.set(events));
+    this.eventService.getAll().subscribe((events) => {
+      const tani = new Date();
+      this.events.set(
+        events.filter((e) => new Date(`${e.data.slice(0, 10)}T${e.ora}`) >= tani),
+      );
+    });
+
     const userId = this.auth.currentUser()?.id;
     if (userId === undefined) return;
     this.regApi.mine(userId).subscribe((list) => {

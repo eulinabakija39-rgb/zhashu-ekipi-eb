@@ -47,6 +47,11 @@ export class SidebarComponent {
 
   get sections(): NavSection[] {
     const organizator = this.auth.currentUser()?.roli?.toLowerCase() === 'organizator';
-    return this.allSections.filter((s) => organizator || !s.onlyOrganizator);
+    return this.allSections
+      .filter((s) => organizator || !s.onlyOrganizator)
+      .map((s) => ({
+        ...s,
+        items: s.items.filter((i) => !organizator || i.link !== '/registrations'),
+      }));
   }
 }
