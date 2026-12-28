@@ -1,12 +1,13 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { RouterLink } from '@angular/router';
 import { EventItem, Participant, Registration, RegistrationsApiService } from '../registrations/registrations-api.service';
 
 @Component({
   selector: 'app-participants',
   standalone: true,
-  imports: [DatePipe],
+  imports: [DatePipe, RouterLink],
   template: `
     <h1>Pjesëmarrësit</h1>
     <p class="lead">Zgjidh një event për të parë kush është regjistruar.</p>
@@ -59,7 +60,7 @@ import { EventItem, Participant, Registration, RegistrationsApiService } from '.
       <div class="tw">
         <table>
           <thead>
-            <tr><th>Emri</th><th>Email</th><th>Regjistruar më</th><th></th></tr>
+            <tr><th>Emri</th><th>Email</th><th>Regjistruar më</th><th>Veprime</th></tr>
           </thead>
           <tbody>
             @for (r of filtered(); track r.id) {
@@ -67,7 +68,10 @@ import { EventItem, Participant, Registration, RegistrationsApiService } from '.
                 <td>{{ r.user?.emri }} {{ r.user?.mbiemri }}</td>
                 <td>{{ r.user?.email }}</td>
                 <td>{{ r.dataRegjistrimit | date: 'dd/MM/yyyy HH:mm' }}</td>
-                <td><button class="del" (click)="remove(r)">Hiq</button></td>
+                <td class="actions">
+                  <a class="view" [routerLink]="['/users', r.userId]">Shiko</a>
+                  <button class="del" (click)="remove(r)">Hiq</button>
+                </td>
               </tr>
             }
           </tbody>
@@ -89,7 +93,9 @@ import { EventItem, Participant, Registration, RegistrationsApiService } from '.
     th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid #e6e8f0; }
     th { color: #666b85; font-size: .85rem; font-weight: 600; }
     tr:last-child td { border-bottom: 0; }
+    .actions { white-space: nowrap; }
     .add { background: #4f46a8; color: #fff; border: 0; border-radius: 10px; padding: 11px 20px; cursor: pointer; }
+    .view { display: inline-block; border: 1px solid #4f46a8; border-radius: 8px; padding: 6px 14px; margin-right: 8px; color: #4f46a8; text-decoration: none; }
     .del { background: #c0392b; color: #fff; border: 0; border-radius: 8px; padding: 6px 14px; cursor: pointer; }
     .empty { border: 1px dashed #d5d8e6; border-radius: 16px; padding: 28px; text-align: center; color: #666b85; }
     .msg.err { background: #fdecea; color: #b42318; border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; }
