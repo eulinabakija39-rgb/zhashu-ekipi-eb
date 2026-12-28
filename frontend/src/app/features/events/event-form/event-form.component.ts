@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { EventService } from '../../../core/services/event.service';
 import { EventPayload } from '../../../core/models/event.model';
+import { AuthService } from '../../../core/auth.service';
 
 @Component({
   selector: 'app-event-form',
@@ -16,6 +17,7 @@ export class EventFormComponent {
   private fb = inject(FormBuilder);
   private eventService = inject(EventService);
   private router = inject(Router);
+  private auth = inject(AuthService);
 
   // 0 do të thotë event i ri
   id = Number(inject(ActivatedRoute).snapshot.paramMap.get('id'));
@@ -39,6 +41,11 @@ export class EventFormComponent {
     }
   }
 
+  pagabim(fusha: keyof typeof this.form.controls): boolean {
+    const c = this.form.controls[fusha];
+    return c.invalid && c.touched;
+  }
+
   ruaj(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -46,10 +53,12 @@ export class EventFormComponent {
     }
 
     const vlerat = this.form.getRawValue();
-    // organizatorId: 2 është i përkohshëm
     const kerkesa = this.id
       ? this.eventService.update(this.id, vlerat as Partial<EventPayload>)
-      : this.eventService.create({ ...vlerat, organizatorId: 2 } as EventPayload);
+      : this.eventService.create({
+          ...vlerat,
+          organizatorId: this.auth.currentUser()!.id,
+        } as EventPayload);
 
     kerkesa.subscribe({
       next: () => this.router.navigate(['/events']),
