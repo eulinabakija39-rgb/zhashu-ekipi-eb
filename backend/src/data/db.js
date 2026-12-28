@@ -11,9 +11,9 @@ const users = [
 ];
 
 const events = [
-  new Event({ id: 1, titulli: 'Future of Artificial Intelligence', pershkrimi: 'Ekspertë dhe studentë diskutojnë ndikimin e AI në të ardhmen.', kategoria: 'Konferencë', data: '2026-12-12', ora: '10:00', vendndodhja: 'Amfiteatri kryesor', kapaciteti: 120, organizatorId: 2 }),
-  new Event({ id: 2, titulli: 'UI/UX Design Workshop', pershkrimi: 'Mëso bazat e dizajnit të përvojës dhe ndërfaqeve digjitale.', kategoria: 'Workshop', data: '2026-12-15', ora: '11:00', vendndodhja: 'Laboratori 204', kapaciteti: 40, organizatorId: 2 }),
-  new Event({ id: 3, titulli: 'Student Networking Day', pershkrimi: 'Krijo lidhje të reja dhe njihu me komunitetin studentor.', kategoria: 'Studentore', data: '2026-12-18', ora: '13:00', vendndodhja: 'Oborri universitar', kapaciteti: 100, organizatorId: 3 }),
+  new Event({ id: 1, titulli: 'Future of Artificial Intelligence', pershkrimi: 'Ekspertë dhe studentë diskutojnë ndikimin e AI në të ardhmen.', kategoria: 'Konferencë', data: '2027-01-12', ora: '10:00', vendndodhja: 'Amfiteatri kryesor', kapaciteti: 120, organizatorId: 2 }),
+  new Event({ id: 2, titulli: 'UI/UX Design Workshop', pershkrimi: 'Mëso bazat e dizajnit të përvojës dhe ndërfaqeve digjitale.', kategoria: 'Workshop', data: '2027-01-15', ora: '11:00', vendndodhja: 'Laboratori 204', kapaciteti: 40, organizatorId: 2 }),
+  new Event({ id: 3, titulli: 'Student Networking Day', pershkrimi: 'Krijo lidhje të reja dhe njihu me komunitetin studentor.', kategoria: 'Studentore', data: '2027-01-18', ora: '13:00', vendndodhja: 'Oborri universitar', kapaciteti: 100, organizatorId: 3 }),
 ];
 
 const registrations = [

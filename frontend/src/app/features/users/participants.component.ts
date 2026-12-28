@@ -1,6 +1,7 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { EventItem, Registration, RegistrationsApiService } from '../registrations/registrations-api.service';
+import { HttpClient } from '@angular/common/http';
+import { EventItem, Participant, Registration, RegistrationsApiService } from '../registrations/registrations-api.service';
 
 @Component({
   selector: 'app-participants',
@@ -29,6 +30,20 @@ import { EventItem, Registration, RegistrationsApiService } from '../registratio
         </div>
       }
     </div>
+
+    <div class="tools">
+      <label>
+        Shto pjesëmarrës
+        <select #zgjedhja>
+          <option value="">Zgjidh studentin</option>
+          @for (s of students(); track s.id) {
+            <option [value]="s.id">{{ s.emri }} {{ s.mbiemri }}</option>
+          }
+        </select>
+      </label>
+      <button class="add" (click)="add(zgjedhja.value)">Shto</button>
+    </div>
+    @if (addError()) { <div class="msg err">{{ addError() }}</div> }
 
     @if (loading()) {
       <p class="lead">Po ngarkohen pjesëmarrësit…</p>
@@ -74,20 +89,24 @@ import { EventItem, Registration, RegistrationsApiService } from '../registratio
     th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid #e6e8f0; }
     th { color: #666b85; font-size: .85rem; font-weight: 600; }
     tr:last-child td { border-bottom: 0; }
+    .add { background: #4f46a8; color: #fff; border: 0; border-radius: 10px; padding: 11px 20px; cursor: pointer; }
     .del { background: #c0392b; color: #fff; border: 0; border-radius: 8px; padding: 6px 14px; cursor: pointer; }
     .empty { border: 1px dashed #d5d8e6; border-radius: 16px; padding: 28px; text-align: center; color: #666b85; }
-    .msg.err { background: #fdecea; color: #b42318; border-radius: 12px; padding: 14px 16px; }
+    .msg.err { background: #fdecea; color: #b42318; border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; }
   `],
 })
 export class ParticipantsComponent implements OnInit {
   private api = inject(RegistrationsApiService);
+  private http = inject(HttpClient);
 
   events = signal<EventItem[]>([]);
   selectedId = signal<number | null>(null);
   rows = signal<Registration[]>([]);
+  students = signal<Participant[]>([]);
   query = signal('');
   loading = signal(true);
   error = signal('');
+  addError = signal('');
 
   current = computed(() => this.events().find((e) => e.id === this.selectedId()) ?? null);
 
@@ -100,6 +119,11 @@ export class ParticipantsComponent implements OnInit {
   });
 
   ngOnInit() {
+    this.http.get<Participant[]>('/api/users?roli=student').subscribe({
+      next: (list) => this.students.set(list),
+      error: () => this.addError.set('Studentët nuk u ngarkuan.'),
+    });
+
     this.api.events().subscribe({
       next: (list) => {
         this.events.set(list);
@@ -118,6 +142,7 @@ export class ParticipantsComponent implements OnInit {
     this.selectedId.set(n);
     this.loading.set(true);
     this.error.set('');
+    this.addError.set('');
     this.api.forEvent(n).subscribe({
       next: (list) => {
         this.rows.set(list);
@@ -127,6 +152,16 @@ export class ParticipantsComponent implements OnInit {
         this.error.set('Pjesëmarrësit nuk u ngarkuan.');
         this.loading.set(false);
       },
+    });
+  }
+
+  add(value: string) {
+    const eventId = this.selectedId();
+    if (!value || !eventId) return;
+    this.addError.set('');
+    this.api.register(eventId, Number(value)).subscribe({
+      next: () => this.select(eventId),
+      error: (e) => this.addError.set(e.error?.message ?? 'Pjesëmarrësi nuk u shtua.'),
     });
   }
 

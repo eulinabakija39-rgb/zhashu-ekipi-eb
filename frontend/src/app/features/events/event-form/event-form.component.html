@@ -1,25 +1,54 @@
 <h2>{{ id ? 'Ndrysho eventin' : 'Shto event' }}</h2>
 
-<form [formGroup]="form" (ngSubmit)="ruaj()">
-  <label>Titulli <input formControlName="titulli" /></label>
-  <label>Përshkrimi <textarea formControlName="pershkrimi" rows="3"></textarea></label>
-  <label>Kategoria
+<form [formGroup]="form" (ngSubmit)="ruaj()" novalidate>
+  <label>
+    <span>Titulli <span class="yll">*</span></span>
+    <input formControlName="titulli" />
+    @if (pagabim('titulli')) { <small class="gabim">Titulli është i detyrueshëm.</small> }
+  </label>
+
+  <label>
+    <span>Përshkrimi <span class="yll">*</span></span>
+    <textarea formControlName="pershkrimi" rows="3"></textarea>
+    @if (pagabim('pershkrimi')) { <small class="gabim">Përshkrimi është i detyrueshëm.</small> }
+  </label>
+
+  <label>
+    <span>Kategoria <span class="yll">*</span></span>
     <select formControlName="kategoria">
       @for (k of kategorite; track k) {
         <option [value]="k">{{ k }}</option>
       }
     </select>
+    @if (pagabim('kategoria')) { <small class="gabim">Kategoria është e detyrueshme.</small> }
   </label>
-  <label>Data <input type="date" formControlName="data" /></label>
-  <label>Ora <input type="time" formControlName="ora" /></label>
-  <label>Vendndodhja <input formControlName="vendndodhja" /></label>
-  <label>Kapaciteti <input type="number" min="1" formControlName="kapaciteti" /></label>
 
-  @if (form.invalid && form.touched) {
-    <p>Plotëso të gjitha fushat.</p>
-  }
+  <label>
+    <span>Data <span class="yll">*</span></span>
+    <input type="date" formControlName="data" />
+    @if (pagabim('data')) { <small class="gabim">Data është e detyrueshme.</small> }
+  </label>
+
+  <label>
+    <span>Ora <span class="yll">*</span></span>
+    <input type="time" formControlName="ora" />
+    @if (pagabim('ora')) { <small class="gabim">Ora është e detyrueshme.</small> }
+  </label>
+
+  <label>
+    <span>Vendndodhja <span class="yll">*</span></span>
+    <input formControlName="vendndodhja" />
+    @if (pagabim('vendndodhja')) { <small class="gabim">Vendndodhja është e detyrueshme.</small> }
+  </label>
+
+  <label>
+    <span>Kapaciteti <span class="yll">*</span></span>
+    <input type="number" min="1" formControlName="kapaciteti" />
+    @if (pagabim('kapaciteti')) { <small class="gabim">Kapaciteti duhet të jetë së paku 1.</small> }
+  </label>
+
   @if (gabimi) {
-    <p>{{ gabimi }}</p>
+    <p class="gabim">{{ gabimi }}</p>
   }
 
   <button type="submit">Ruaj eventin</button>
