@@ -1,4 +1,25 @@
-<section class="page-head">
-  <h1>Profili</h1>
-  <p>TODO</p>
-</section>
+<a routerLink="/users" class="back">← Kthehu te pjesëmarrësit</a>
+
+@if (error()) {
+  <p class="gabim">{{ error() }}</p>
+}
+
+@if (user(); as u) {
+  <h1>{{ u.emri }} {{ u.mbiemri }}</h1>
+  <p class="lead">{{ u.email }}</p>
+
+  <h2>Eventet ku është regjistruar ({{ regs().length }})</h2>
+
+  <div class="grid">
+    @for (r of regs(); track r.id) {
+      <div class="card">
+        <small>{{ r.event?.kategoria }}</small>
+        <h3>{{ r.event?.titulli }}</h3>
+        <p>{{ r.event?.data | date: 'dd/MM/yyyy' }} · {{ r.event?.ora }}</p>
+        <p>{{ r.event?.vendndodhja }}</p>
+      </div>
+    } @empty {
+      <p class="lead">Nuk është regjistruar në asnjë event.</p>
+    }
+  </div>
+}
